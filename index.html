@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChemInfo — Phân tích phân tử từ SMILES</title>
+    <meta name="description" content="Công cụ phân tích tính chất lý hóa và cấu hình lập thể phân tử từ chuỗi SMILES">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@rdkit/rdkit/dist/RDKit_minimal.js"></script>
+</head>
+<body>
+    <!-- Loading overlay -->
+    <div id="loading-overlay">
+        <div class="loader-content">
+            <div class="atom-spinner">
+                <div class="orbit"></div>
+                <div class="orbit"></div>
+                <div class="orbit"></div>
+                <div class="nucleus"></div>
+            </div>
+            <p>Đang tải RDKit.js...</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <span class="logo-icon">⚗️</span>
+            <h1>Chem<span class="accent">Info</span></h1>
+        </div>
+        <p class="tagline">Phân tích phân tử từ SMILES — chạy hoàn toàn trên trình duyệt</p>
+    </header>
+
+    <main>
+        <!-- Input Section -->
+        <section class="input-section glass-card">
+            <label for="smiles-input">Nhập chuỗi SMILES</label>
+            <div class="input-row">
+                <input type="text" id="smiles-input" placeholder="VD: CC(=O)Oc1ccccc1C(=O)O (Aspirin)" autocomplete="off" spellcheck="false">
+                <button id="analyze-btn" disabled>
+                    <span class="btn-text">Phân tích</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+            <div class="examples">
+                <span>Thử nhanh:</span>
+                <button class="chip" data-smiles="CC(=O)Oc1ccccc1C(=O)O">Aspirin</button>
+                <button class="chip" data-smiles="CC12CCC3C(C1CCC2O)CCC4=CC(=O)CCC34C">Testosterone</button>
+                <button class="chip" data-smiles="CN1C=NC2=C1C(=O)N(C(=O)N2C)C">Caffeine</button>
+                <button class="chip" data-smiles="C([C@@H]1[C@H]([C@@H]([C@H](C(O1)O)O)O)O)O">Glucose</button>
+                <button class="chip" data-smiles="CC(C)CC1=CC=C(C=C1)C(C)C(=O)O">Ibuprofen</button>
+            </div>
+            <p id="error-msg" class="error-msg hidden"></p>
+        </section>
+
+        <!-- Results Section -->
+        <div id="results" class="hidden">
+            <!-- Structure Drawing -->
+            <section class="result-card glass-card structure-section">
+                <h2>🧪 Công thức cấu tạo 2D</h2>
+                <div id="molecule-container"></div>
+            </section>
+
+            <!-- Properties Table -->
+            <section class="result-card glass-card">
+                <h2>📊 Tính chất lý hoá</h2>
+                <div class="table-wrap">
+                    <table id="properties-table">
+                        <thead><tr><th>Tính chất</th><th>Giá trị</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <!-- Lipinski Rule -->
+                <div id="lipinski" class="lipinski-box hidden"></div>
+            </section>
+
+            <!-- Stereochemistry -->
+            <section class="result-card glass-card">
+                <h2>📐 Cấu hình lập thể</h2>
+                <div id="stereo-results"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>Sử dụng <a href="https://github.com/rdkit/rdkit-js" target="_blank">RDKit.js</a> — chạy 100% trên trình duyệt, không cần server.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
